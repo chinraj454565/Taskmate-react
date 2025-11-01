@@ -1,23 +1,32 @@
-import logo from './logo.svg';
+import {Header} from "./components/Header"
+import {AddTask} from "./components/AddTask"
+import {ShowTask} from "./components/ShowTask"
+import {useState, useEffect} from "react"
+
 import './App.css';
 
 function App() {
+  const [taskList, setTask]= useState(JSON.parse(localStorage.getItem("taskList"))||[])
+  const [task, setSingleTask]=useState({})
+
+useEffect(()=>{
+ localStorage.setItem("taskList",JSON.stringify(taskList))
+},[taskList])
+  
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+     
+     <Header  />
+     <AddTask taskList={taskList} 
+     setTask={setTask} 
+     task={task}
+     setSingleTask={setSingleTask}
+     />
+     <ShowTask taskList={taskList} 
+     setTask={setTask} 
+     task={task}
+     setSingleTask={setSingleTask} />
+     
     </div>
   );
 }
